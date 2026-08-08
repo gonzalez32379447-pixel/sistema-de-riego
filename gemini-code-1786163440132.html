@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto de Grado | Sistema de Riego Automatizado</title>
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      max-width: 800px;
+      margin: 0 auto 1rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .authors {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    ul.specs {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    ul.specs li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .demo-box {
+      background-color: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Proyecto de Grado • TSU en Electrónica</span>
+    <h1>Desarrollo de un Prototipo de Sistema de Riego Automatizado</h1>
+    <p class="subtitle">Monitoreo de parámetros ambientales y activación controlada mediante microcontrolador para la optimización del uso de recursos.</p>
+    <p class="authors"><strong>IUT READIC - UNIR</strong></p>
+  </header>
+
+  <main>
+    <!-- Descripción y Objetivos -->
+    <section>
+      <h2>Descripción General</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Problema</h3>
+          <p>El uso ineficiente del agua y la falta de supervisión continua en áreas de cultivo provocan desperdicio de recursos hídricos y estrés hídrico en las plantas.</p>
+        </div>
+        <div class="card">
+          <h3>Propósito</h3>
+          <p>Automatizar el ciclo de riego evaluando variables en tiempo real (humedad del suelo y temperatura ambiente) para suministrar agua únicamente cuando el cultivo lo requiere.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Componentes de Hardware -->
+    <section>
+      <h2>Arquitectura del Sistema</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Unidad de Control</h3>
+          <p>Microcontrolador encargado del procesamiento de lecturas y control de actuadores.</p>
+          <ul class="specs">
+            <li>• Arduino UNO (ATmega328P)</li>
+            <li>• Lógica de umbrales programada</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Sensórica</h3>
+          <p>Captura continua de variables físicas del entorno y del sustrato.</p>
+          <ul class="specs">
+            <li>• Sensor de humedad de suelo (capacitivo/resistivo)</li>
+            <li>• Sensor de temperatura/humedad ambiental</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Actuación y Salida</h3>
+          <p>Etapa de potencia para accionamiento de la bomba e indicadores de estado.</p>
+          <ul class="specs">
+            <li>• Módulo Relé de 5V</li>
+            <li>• Mini bomba sumergible DC</li>
+            <li>• Indicadores LED / Pantalla LCD</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flujo y Resultados -->
+    <section>
+      <h2>Lógica de Control</h2>
+      <div class="demo-box">
+        <p><strong>Lectura de Sensores ➔ Comparación de Umbrales ➔ Activación de Relé ➔ Registro de Estado</strong></p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem;">El sistema evita riegos innecesarios si la humedad del suelo se encuentra dentro del rango óptimo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto de Tesis • Instituto Universitario de Tecnología Readic (UNIR)</p>
+  </footer>
+
+</body>
+</html>
